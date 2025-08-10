@@ -5,7 +5,8 @@ load_dotenv()
 
 class Settings:
     # API Keys
-    OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+    OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+    OPENROUTER_BASE_URL = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
     
     # Document Processing
     CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", 500))
@@ -20,7 +21,7 @@ class Settings:
     
     # Models
     EMBEDDING_MODEL = "all-MiniLM-L6-v2"
-    LLM_MODEL = "gpt-3.5-turbo"
+    LLM_MODEL = os.getenv("LLM_MODEL", "openai/gpt-3.5-turbo")  # OpenRouter format
     
     # System Prompt
     SYSTEM_PROMPT = """You are a helpful assistant that answers questions based only on the provided document context. 

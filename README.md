@@ -2,6 +2,10 @@
 
 A Python-based Retrieval-Augmented Generation (RAG) system that answers user queries using private document collections while minimizing hallucinations.
 
+## 🚀 Live Demo
+
+**Deploy on Streamlit Cloud**: [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/your-username/RAD-Knowledge-Assistant/main/streamlit_app.py)
+
 ## Features
 
 - **Document Upload & Indexing**: Support for PDF, DOCX, TXT files
@@ -9,54 +13,81 @@ A Python-based Retrieval-Augmented Generation (RAG) system that answers user que
 - **Grounded Answers**: LLM responses with source citations
 - **Hallucination Mitigation**: Strict grounding in retrieved documents
 - **Interactive UI**: Streamlit-based chat interface
-- **Docker Ready**: Containerized deployment
+- **Cloud Deployment**: Ready for Streamlit Cloud deployment
+- **Multiple AI Models**: OpenRouter integration with 50+ models
 
-## Quick Start
+## 🚀 Quick Deploy on Streamlit Cloud
+
+1. **Fork this repository** to your GitHub account
+
+2. **Deploy on Streamlit Cloud**:
+   - Go to [share.streamlit.io](https://share.streamlit.io)
+   - Connect your GitHub account
+   - Select this repository
+   - Set main file path: `streamlit_app.py`
+   - Add your OpenRouter API key in Streamlit secrets
+
+3. **Configure Secrets** in Streamlit Cloud:
+   ```toml
+   OPENROUTER_API_KEY = "your_openrouter_api_key_here"
+   OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+   LLM_MODEL = "meta-llama/llama-3.2-3b-instruct:free"
+   ```
+
+## 💻 Local Development
 
 1. **Clone and Setup**
    ```bash
-   git clone <repository-url>
-   cd rag-knowledge-assistant
+   git clone https://github.com/Sane219/RAD-Knowledge-Assistant.git
+   cd RAD-Knowledge-Assistant
    pip install -r requirements.txt
    ```
 
 2. **Configure Environment**
    ```bash
    cp .env.example .env
-   # Edit .env and add your OpenAI API key:
-   # OPENAI_API_KEY=your_api_key_here
+   # Edit .env and add your OpenRouter API key
    ```
 
-3. **Run the Application**
+3. **Run Locally**
    ```bash
-   # Option 1: Use the startup script (recommended)
-   python start.py
-
-   # Option 2: Start services manually
-   # Terminal 1 - Backend:
-   python -m uvicorn app.main:app --reload --port 8000
-   # Terminal 2 - Frontend:
-   streamlit run frontend/app.py
+   streamlit run streamlit_app.py
    ```
 
-4. **Access the Application**
-   - Frontend: http://localhost:8501
-   - Backend API: http://localhost:8000/docs (Swagger UI)
+## 🐳 Docker Deployment (Optional)
 
-## Docker Deployment
-
+For containerized deployment:
 ```bash
 docker build -t rag-assistant .
-docker run -p 8501:8501 -p 8000:8000 --env-file .env rag-assistant
+docker run -p 8501:8501 --env-file .env rag-assistant
 ```
+
+## 🔧 Advanced Setup (Separate Backend/Frontend)
+
+For development with separate services:
+```bash
+# Terminal 1 - Backend:
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
+
+# Terminal 2 - Frontend:
+streamlit run frontend/app.py
+```
+
+## System Requirements
+
+- **Python**: 3.8 or higher
+- **Dependencies**: Automatically installed via pip
+- **API Key**: OpenRouter API key (required)
+- **Storage**: Local file system (no external database needed)
 
 ## Architecture
 
 - **Frontend**: Streamlit for interactive UI
 - **Backend**: FastAPI for document processing and retrieval
 - **Embeddings**: SentenceTransformers for vector generation
-- **Vector DB**: FAISS for local similarity search
-- **LLM**: OpenAI GPT for answer generation
+- **Vector DB**: FAISS for local similarity search (no external DB required)
+- **LLM**: OpenRouter API for answer generation (supports multiple models)
+- **Deployment**: Runs locally with Python or containerized with Docker
 
 ## Usage
 
@@ -123,9 +154,10 @@ MAX_RETRIEVED_DOCS = 5  # Number of chunks to retrieve
    - Ensure FastAPI backend is running on port 8000
    - Check console for error messages
 
-2. **OpenAI API Errors**
+2. **OpenRouter API Errors**
    - Verify your API key in `.env` file
-   - Check API quota and billing
+   - Check account credits and billing
+   - Ensure the model name is correct (e.g., `openai/gpt-3.5-turbo`)
 
 3. **Document Upload Fails**
    - Ensure file format is PDF, DOCX, or TXT
@@ -143,9 +175,26 @@ MAX_RETRIEVED_DOCS = 5  # Number of chunks to retrieve
 - Upload documents with clear structure and headings
 - Test with different question phrasings
 
-## Production Deployment
+## 🌐 Deployment Options
 
-For production use:
+### Streamlit Cloud (Recommended)
+1. Fork this repository
+2. Deploy on [share.streamlit.io](https://share.streamlit.io)
+3. Main file path: `streamlit_app.py`
+4. Add secrets in Streamlit Cloud dashboard
+
+### Local Development
+```bash
+streamlit run streamlit_app.py
+```
+
+### Docker Deployment
+```bash
+docker build -t rag-assistant .
+docker run -p 8501:8501 --env-file .env rag-assistant
+```
+
+### Production Considerations
 
 1. **Security**
    - Use environment variables for all secrets
@@ -161,3 +210,42 @@ For production use:
    - Add logging and metrics
    - Monitor API response times
    - Track document processing success rates
+## Ope
+nRouter Configuration
+
+### Getting Your OpenRouter API Key
+
+1. **Sign up** at [OpenRouter.ai](https://openrouter.ai/)
+2. **Get API Key** from your dashboard
+3. **Add credits** to your account for API usage
+
+### Available Models
+
+You can use any model supported by OpenRouter by changing the `LLM_MODEL` in your `.env` file:
+
+```bash
+# Popular options:
+LLM_MODEL=openai/gpt-3.5-turbo          # Fast and cost-effective
+LLM_MODEL=openai/gpt-4                  # Higher quality
+LLM_MODEL=anthropic/claude-3-haiku      # Anthropic's fast model
+LLM_MODEL=anthropic/claude-3-sonnet     # Anthropic's balanced model
+LLM_MODEL=meta-llama/llama-3-8b-instruct # Open source option
+LLM_MODEL=google/gemini-pro             # Google's model
+LLM_MODEL=mistralai/mistral-7b-instruct # Mistral AI model
+```
+
+### Cost Comparison
+
+OpenRouter provides transparent pricing for all models:
+- **GPT-3.5-turbo**: ~$0.002/1K tokens
+- **GPT-4**: ~$0.03/1K tokens  
+- **Claude-3-Haiku**: ~$0.00025/1K tokens
+- **Llama-3-8B**: ~$0.0002/1K tokens
+
+### Benefits of OpenRouter
+
+- ✅ **Multiple Models**: Access to 50+ AI models
+- ✅ **Transparent Pricing**: Clear cost per model
+- ✅ **No Vendor Lock-in**: Switch models easily
+- ✅ **Reliability**: Automatic failover between providers
+- ✅ **Usage Analytics**: Detailed usage tracking

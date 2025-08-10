@@ -75,9 +75,9 @@ class VectorStore:
                     "similarity_score": float(score)
                 })
         
-        return results    
-    de
-f save_index(self):
+        return results
+    
+    def save_index(self):
         """Save FAISS index and metadata to disk"""
         index_path = os.path.join(self.vector_db_path, "faiss_index.bin")
         metadata_path = os.path.join(self.vector_db_path, "metadata.pkl")

@@ -1,10 +1,14 @@
-import openai
+from openai import OpenAI
 from typing import List, Dict
 from config.settings import settings
 
 class LLMClient:
     def __init__(self):
-        openai.api_key = settings.OPENAI_API_KEY
+        # Configure OpenAI client to use OpenRouter
+        self.client = OpenAI(
+            api_key=settings.OPENROUTER_API_KEY,
+            base_url=settings.OPENROUTER_BASE_URL
+        )
         self.model = settings.LLM_MODEL
         self.system_prompt = settings.SYSTEM_PROMPT
     
@@ -23,14 +27,18 @@ Question: {question}
 Please provide a comprehensive answer based only on the information in the provided context. Remember to cite your sources."""
         
         try:
-            response = openai.chat.completions.create(
+            response = self.client.chat.completions.create(
                 model=self.model,
                 messages=[
                     {"role": "system", "content": self.system_prompt},
                     {"role": "user", "content": user_prompt}
                 ],
                 temperature=0.1,  # Low temperature for factual responses
-                max_tokens=1000
+                max_tokens=1000,
+                extra_headers={
+                    "HTTP-Referer": "https://github.com/Sane219/RAD-Knowledge-Assistant",
+                    "X-Title": "RAG Knowledge Assistant"
+                }
             )
             
             return response.choices[0].message.content.strip()
