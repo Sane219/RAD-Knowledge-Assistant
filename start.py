@@ -1,57 +1,45 @@
 #!/usr/bin/env python3
 """
 Startup script for RAG Knowledge Assistant
-Starts both FastAPI backend and Streamlit frontend
+Runs the unified Streamlit application
 """
 
 import subprocess
 import sys
-import time
 import os
-from threading import Thread
-
-def start_backend():
-    """Start FastAPI backend"""
-    print("🚀 Starting FastAPI backend...")
-    subprocess.run([
-        sys.executable, "-m", "uvicorn", 
-        "app.main:app", 
-        "--host", "127.0.0.1", 
-        "--port", "8000",
-        "--reload"
-    ])
-
-def start_frontend():
-    """Start Streamlit frontend"""
-    print("🎨 Starting Streamlit frontend...")
-    time.sleep(3)  # Wait for backend to start
-    subprocess.run([
-        sys.executable, "-m", "streamlit", "run", 
-        "frontend/app.py",
-        "--server.port", "8501",
-        "--server.address", "127.0.0.1"
-    ])
 
 def main():
-    """Start both services"""
-    print("🤖 RAG Knowledge Assistant")
-    print("=" * 50)
+    """Start the RAG Knowledge Assistant"""
+    print("🤖 RAG Knowledge Assistant with OpenRouter")
+    print("=" * 60)
     
     # Check if .env file exists
     if not os.path.exists('.env'):
-        print("⚠️  Warning: .env file not found. Please create one with your API keys.")
-        print("   Copy .env.example to .env and fill in your OpenAI API key.")
+        print("⚠️  Warning: .env file not found.")
+        print("📝 To use AI features:")
+        print("1. Copy .env.example to .env")
+        print("2. Add your OpenRouter API key")
+        print("3. Get your key from https://openrouter.ai/")
+        print()
     
-    # Start backend in a separate thread
-    backend_thread = Thread(target=start_backend, daemon=True)
-    backend_thread.start()
+    print("🚀 Starting RAG Knowledge Assistant...")
+    print("🌐 Application will be available at: http://localhost:8501")
+    print()
     
-    # Start frontend in main thread
     try:
-        start_frontend()
+        # Start the unified Streamlit app
+        subprocess.run([
+            sys.executable, "-m", "streamlit", "run", 
+            "streamlit_app.py",
+            "--server.port", "8501"
+        ])
     except KeyboardInterrupt:
         print("\n👋 Shutting down RAG Knowledge Assistant...")
         sys.exit(0)
+    except Exception as e:
+        print(f"❌ Error starting application: {e}")
+        print("💡 Try running: streamlit run streamlit_app.py")
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()
